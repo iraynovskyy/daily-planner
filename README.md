@@ -35,6 +35,7 @@ own). Add it to the home screen and it opens full screen on today's checklist, l
 - **Year at a glance**: a square per day shaded by completion, perfect days, the average and the most consistent habits, per category or for a hand-picked **Focus** set of habits
 - **Timelines** with progress rings per category: smooth 7-day-average trend lines that carry over from the previous month, with each day as a faint dot (or a Daily view with the exact values), a line per habit to show or hide (or all at once); today counts once you tick something, so an unfinished day never shows as a drop to 0%
 - **Drag-and-drop** (or keyboard) reordering and per-row highlight colours
+- **Hide habit rows**: the eye at the right hides a complete row in Month and Today; **Show hidden (n)** above its category restores it. The choice is remembered per user in this browser, without changing checks, history or progress. This only hides rows: charts, Year, habit settings and CSV exports still contain the data.
 - **Notes** in collapsible blocks (tips, ideas, comfort), editable in place and movable between blocks
 - **Must**: a quiet button by the title opens a short list of one-off things you must do; tick one and it moves to the bottom, struck through, until the next day
 - **Light / dark theme** switch, remembered per browser

@@ -1,6 +1,6 @@
 {% set h = item.habit %}{% set n = item.entry.count_done %}
 <li class="habit-row{% if item.done %} done{% endif %}{% if item.golden %} golden{% if oob %} gold-pop{% endif %}{% endif %}{% if h.optional %} optional{% endif %}" id="habit-{{ h.id }}"
-    data-habit-id="{{ h.id }}"{% if h.optional %} data-optional{% endif %}{% if h.highlight %} data-hl="{{ h.highlight }}"{% endif %}>
+    data-visibility-key="{{ h.id }}:{{ h.created_at.isoformat() }}" data-habit-id="{{ h.id }}"{% if h.optional %} data-optional{% endif %}{% if h.highlight %} data-hl="{{ h.highlight }}"{% endif %}>
   <span class="habit-name">
     <button type="button" class="drag-handle" aria-label="{{ _('Move {name}: drag, or focus and press ↑/↓', name=h.name) }}" title="{{ _('Drag to reorder') }}">⠿</button>
     <span class="habit-title">{{ h.name }}</span>
@@ -20,7 +20,7 @@
              hx-target="#habit-{{ h.id }}" hx-swap="outerHTML">
     {% endfor %}
   </span>
-  <span class="hl-col">{% include "partials/highlight_picker.html" %}</span>
+  <span class="hl-col"><span class="habit-row-tools">{% include "partials/highlight_picker.html" %}{% include "partials/habit_visibility_button.html" %}</span></span>
 </li>
 {% if oob %}
   {% with progress_label=_("Overall · ") %}{% include "partials/progress.html" %}{% endwith %}

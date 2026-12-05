@@ -24,6 +24,9 @@
   <meta name="apple-mobile-web-app-title" content="Planner">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
   <link rel="stylesheet" href="{{ static_url('style.css') }}">
+  {% if request.session.get("user_id") %}
+  <script src="{{ static_url('visibility.js') }}" data-user-id="{{ request.session['user_id'] }}"></script>
+  {% endif %}
   <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js"></script>
   <script>
     // Texts the page scripts show, in the page's language: t(englishText, {n: 3}).

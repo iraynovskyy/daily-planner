@@ -21,12 +21,13 @@
 
 {% for g in groups %}
 {% set category_id = g.category.id %}
-<section class="category" data-category-id="{{ category_id }}">
+<section class="category" data-category-id="{{ category_id }}" data-habit-visibility>
   <div class="category-head">
     <h3>{{ g.category.name }}{% if g.category.icon %}<span class="cat-icon" aria-hidden="true">{{ g.category.icon }}</span>{% endif %}</h3>
     {% with progress=g.progress, progress_id="progress-cat-" ~ category_id %}{% include "partials/progress.html" %}{% endwith %}
   </div>
 
+  {% include "partials/habit_visibility_restore.html" %}
   <div class="month-scroll">
     <table class="month" style="--days: {{ g.days | length }}">
       <thead>
@@ -44,19 +45,20 @@
       <tbody data-reorder>
         {% for h in g.habits %}
           {% set hi = loop.index0 %}
-          <tr data-habit-id="{{ h.id }}" data-habit-name="{{ h.name }}"{% if h.optional %} class="optional" data-optional{% endif %}{% if h.highlight %} data-hl="{{ h.highlight }}"{% endif %}>
+          <tr data-visibility-key="{{ h.id }}:{{ h.created_at.isoformat() }}" data-habit-id="{{ h.id }}" data-habit-name="{{ h.name }}"{% if h.optional %} class="optional" data-optional{% endif %}{% if h.highlight %} data-hl="{{ h.highlight }}"{% endif %}>
             <th scope="row">
               <button type="button" class="drag-handle" aria-label="{{ _('Move {name}: drag, or focus and press ↑/↓', name=h.name) }}" title="{{ _('Drag to reorder') }}">⠿</button>
               <span class="habit-title">{{ h.name }}</span>
               {%- if h.unit %} <small class="habit-unit">· {{ h.target_count if h.target_count > 1 else "" }} {{ h.unit }}</small>{% endif %}
               {% if h.optional %}<span class="optional-tag">{{ _("optional") }}</span>{% endif %}
               {% include "partials/streak.html" %}
+              <span class="habit-visibility-mobile">{% include "partials/habit_visibility_button.html" %}</span>
             </th>
             {% for md in g.days %}
               {% set day = md.day %}{% set item = md.items[hi] %}
               <td class="{{ day_class(day) }}">{% include "partials/month_cell.html" %}</td>
             {% endfor %}
-            <td class="hl-col">{% include "partials/highlight_picker.html" %}</td>
+            <td class="hl-col"><span class="habit-row-tools">{% include "partials/highlight_picker.html" %}{% include "partials/habit_visibility_button.html" %}</span></td>
           </tr>
         {% endfor %}
       </tbody>
