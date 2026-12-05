@@ -103,6 +103,9 @@ def fmt_date(d: date, style: str, lang: str) -> str:
 _MIN = MIN_PASSWORD_LENGTH
 
 UK: dict[str, str] = {
+    "Hide {name}": "Приховати {name}",
+    "Hide habit": "Приховати звичку",
+    "Show hidden ({n})": "Показати приховані ({n})",
     # navigation and common words
     "Year": "Рік",
     "Month": "Місяць",
@@ -343,6 +346,7 @@ UK: dict[str, str] = {
 
 # Texts the page scripts show (timeline, rings, notes, small inline scripts): sent to the page.
 JS_TEXTS = (
+    "Show hidden ({n})",
     "Show all",
     "Hide all",
     "Show every habit's line",

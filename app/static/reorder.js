@@ -44,7 +44,9 @@
       if (!handle || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return;
       e.preventDefault();
       const item = handle.closest("[data-habit-id]");
-      const sib = e.key === "ArrowUp" ? item.previousElementSibling : item.nextElementSibling;
+      const direction = e.key === "ArrowUp" ? "previousElementSibling" : "nextElementSibling";
+      let sib = item[direction];
+      while (sib?.hidden) sib = sib[direction];
       if (!sib?.matches("[data-habit-id]") || !sameGroup(item, sib)) return;
       e.key === "ArrowUp" ? sib.before(item) : sib.after(item);
       handle.focus();

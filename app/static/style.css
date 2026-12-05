@@ -400,10 +400,30 @@ table.month tr[data-hl] > th { box-shadow: inset 4px 0 0 var(--row-hl); }
   padding: 0 .9rem; border-left: 1px solid var(--pico-muted-border-color);
 }
 table.month .hl-col {
-  position: sticky; right: 0; z-index: 1; width: 2.6rem; min-width: 2.6rem;
+  position: sticky; right: 0; z-index: 1; width: 4.7rem; min-width: 4.7rem;
   background: var(--pico-background-color); border-left: 1px solid var(--pico-muted-border-color);
 }
 table.month thead .hl-col { z-index: 2; }
+/* Visibility controls share the existing right-hand highlight column. */
+.habit-row-tools { display: inline-flex; align-items: center; gap: .5rem; }
+.habit-hide, .habit-show {
+  display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+  width: auto; margin: 0; padding: .25rem; border: 0; border-radius: 5px;
+  background: transparent; color: var(--pico-muted-color); box-shadow: none;
+  font-size: .75rem; line-height: 1.2;
+}
+.habit-hide { width: 1.6rem; height: 1.6rem; flex: none; }
+.habit-hide svg, .habit-show svg {
+  width: 1rem; height: 1rem; fill: none; stroke: currentColor;
+  stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none;
+}
+.habit-hide:hover, .habit-show:hover { color: var(--pico-color); background: var(--pico-muted-border-color); }
+.habit-hide:focus-visible, .habit-show:focus-visible { outline: 2px solid var(--pico-primary); outline-offset: 2px; }
+.habit-show { border: 1px solid var(--pico-muted-border-color); padding: .3rem .6rem; }
+.habit-visibility-tools { display: flex; justify-content: flex-end; margin: .25rem 0 .4rem; }
+.habit-visibility-mobile { display: none; }
+.habit-hide[hidden], .habit-show[hidden], .habit-visibility-tools[hidden],
+[data-habit-visibility] [data-habit-id][hidden] { display: none !important; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .hl-button, .hl-dot {
   all: unset; box-sizing: border-box; width: 1.1rem; height: 1.1rem; border-radius: 50%; cursor: pointer;
@@ -816,6 +836,15 @@ details.must > summary:focus-visible { outline: 2px solid var(--pico-primary); o
   table.month tr[data-hl] > th[scope=row] { box-shadow: inset 3px 0 0 var(--row-hl); }
   /* The colour picker stays on the Today page; here its column would cost a day. */
   table.month .hl-col { display: none; }
+  /* Keep the eye reachable next to the pinned name when day columns scroll. */
+  table.month tbody th[scope=row] {
+    width: calc(100vw - 2.5rem); min-height: 44px; padding-right: 3rem;
+  }
+  table.month .habit-visibility-mobile {
+    display: inline-flex; position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+  }
+  .habit-hide { width: 44px; height: 44px; }
+  .habit-show { min-height: 44px; }
 
   /* Timeline: just the overall line (thicker, softly filled) until a habit is tapped in the
      legend, which is one swipeable row. The chart reaches a bit into the page margins. */

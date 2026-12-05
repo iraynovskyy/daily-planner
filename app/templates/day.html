@@ -18,11 +18,12 @@
 {% with progress_label=_("Overall · ") %}{% include "partials/progress.html" %}{% endwith %}
 
 {% for g in groups %}
-  <section class="category">
+  <section class="category" data-habit-visibility>
     <div class="category-head">
       <h3>{{ g.category.name }}{% if g.category.icon %}<span class="cat-icon" aria-hidden="true">{{ g.category.icon }}</span>{% endif %}</h3>
       {% with progress=g.progress, progress_id="progress-cat-" ~ g.category.id %}{% include "partials/progress.html" %}{% endwith %}
     </div>
+    {% include "partials/habit_visibility_restore.html" %}
     <ul class="checklist" data-reorder>
       {% for item in g.items %}
         {% include "partials/habit_row.html" %}
